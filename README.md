@@ -32,10 +32,6 @@ La web propone un recorrido desde la interpretación geométrica de la integral 
 
 El recurso está pensado principalmente para la discusión colectiva guiada por el docente. Los controles interactivos permiten explorar, formular conjeturas y contrastar resultados. Las explicaciones se pueden revelar progresivamente para favorecer la participación y la justificación matemática antes de formalizar las conclusiones.
 
-## Implementación
-
-Aplicación web estática desarrollada con HTML, CSS, JavaScript y gráficos SVG. Cuenta con un diseño adaptable al tamaño de pantalla y un modo de pantalla completa, útil para su proyección en el aula. Todas las funcionalidades están integradas en un único archivo `index.html`, sin dependencias externas. Los enlaces a Wikipedia requieren conexión a Internet.
-
 ## Contexto académico
 
 Recurso desarrollado en el marco del Trabajo Fin de Máster del Máster Universitario en Profesorado de Educación Secundaria de la **Universidad de Alicante**, especialidad de Matemáticas, como parte de una propuesta didáctica para la enseñanza y comprensión de la integral definida en 2.º de Bachillerato mediante GeoGebra, Python e IA generativa.
