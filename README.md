@@ -17,6 +17,7 @@ La web propone un recorrido desde la interpretación geométrica de la integral 
 | **Rectángulos** | Exploración de las sumas inferiores y superiores de Riemann mediante la parábola y una función exponencial decreciente. Permite modificar el número de subdivisiones y observar la convergencia hacia el área exacta. |
 | **Función área** | Estudio del área acumulada de una función afín y de la raíz cuadrada. Mediante el desplazamiento del extremo de integración y la variación del incremento, se explora la relación entre la función área y su derivada. |
 | **Síntesis** | Interpretación geométrica, sumas de Riemann, teorema fundamental del cálculo y regla de Barrow. Incluye preguntas para la discusión, conclusiones desplegables y una pregunta final con retroalimentación. |
+| **Problemas PAU** | Ocho ejercicios de preparación para la PAU sobre el teorema fundamental del cálculo, el teorema del valor medio para integrales y la descomposición de áreas. Se pueden filtrar por tema y consultar por separado la pista y la solución paso a paso de cada problema. |
 | **Más allá del área** | Galería interactiva de distintos tipos y ejemplos de integrales, con enlaces a Wikipedia para despertar la curiosidad por otros ámbitos de las matemáticas y la física. |
 
 ## Objetivos didácticos
