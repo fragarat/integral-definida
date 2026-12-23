@@ -13,6 +13,16 @@
 @media(max-width:980px){nav{gap:12px}.tiles span{font-size:13px;letter-spacing:.7px}.atlas{padding:18px}.tiles{gap:10px}}
 @media(max-width:780px){.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}.atlas{padding:16px 12px}.tiles span{font-size:12px}.atlas h2{font-size:23px}.atlas p{margin-bottom:16px}}
 @media(max-width:545px){nav{display:grid;grid-template-columns:1fr 1fr;gap:3px}nav button{padding:9px 0}nav button[aria-pressed=true]{background:#e2eeff;border-radius:8px 8px 0 0}}
+
+.pau{margin-bottom:28px}.pau .toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:16px}
+.pau .filters{display:flex;gap:6px;flex-wrap:wrap}.filters button{font-size:14px;padding:8px 13px;border-radius:20px}.filters button[aria-pressed=true]{color:white;background:#125adc;border-color:#125adc}
+.bank{display:grid;grid-template-columns: minmax(265px,32%) 1fr;gap:18px;align-items:start}
+.indexP{display:grid;gap:7px}.indexP button{display:block;width:100%;text-align:left;padding:12px 15px;line-height:1.35}.indexP small{display:block;color:#546a89;font-weight:400;font-size:13px;margin-top:3px}
+.indexP button[aria-pressed=true]{background:#e5efff;border-color:#4580ed;box-shadow:inset 4px 0 #125adc;color:#104ba8}
+.pau .card{padding:clamp(16px,2.4vw,32px)}.pau h2{margin:8px 0 15px}.pau p{line-height:1.6;color:#233e61;margin:10px 0}.pau .source{font-size:14px;color:#526885;margin:18px 0}.pau a{color:#1555b9;text-underline-offset:3px}.pau details{border-top:1px solid #dae5f4;padding:6px 0}.pau summary{padding:9px 0}.pau details:last-child{padding-bottom:0}
+.pau .formula{background:#edf5ff;border-radius:12px;padding:18px 8px;text-align:center;color:#0b428d;font:clamp(19px,2vw,24px)/1.8 Georgia,serif;overflow-wrap:anywhere;margin:16px 0}.pau .formula sup{font-size:.68em}.intP{display:inline-grid;grid-template-columns:auto auto;grid-template-rows:1fr 1fr;vertical-align:middle;line-height:1;align-items:center;margin-right:.2em}.intP i{font:normal 2em/1 Georgia,serif;grid-row:span 2}.intP span{font-size:.66em;text-align:left}.pau .answerP{background:#e5f7fb;padding:12px 16px;border-radius:9px;color:#065674;font-weight:600}.pau figure{margin:12px auto;max-width:440px}.pau figure svg{display:block;width:100%}.pau figcaption{font-size:14px;color:#425b79;text-align:center}.pau select{display:none}.pau .tag{letter-spacing:.9px}
+@media(max-width:980px){nav{gap:4px;justify-content:space-between}nav button{font-size:14px;gap:6px}}
+@media(max-width:820px){nav{display:flex;flex-wrap:wrap;justify-content:flex-start;gap:3px 11px}nav button{padding:9px 3px}nav button svg{display:none}.bank{display:block}.indexP{display:none}.pau select{display:block;margin:10px 0 14px}.filters button{font-size:13px;padding:7px 10px}.pau .toolbar{margin-bottom:8px}.pau .formula{font-size:18px}}
 </style>
 <header><div class="wrap row between"><div class="row"><i class="logo">∫</i><b class="brand">Aula de cálculo</b><span class="course">Matemáticas II · 2.º de Bachillerato</span></div><div class="row"><button id="reset" aria-label="Reiniciar" title="Reiniciar"></button><button id="full" aria-label="Pantalla completa" title="Pantalla completa"></button></div></div></header>
 <main class="wrap"><section class="hero"><svg class="wave" viewBox="0 0 500 170" preserveAspectRatio="none" id="wave"></svg><div class="tag">Actividades 1 y 2 · Puesta en común</div><h1>La integral definida</h1><p>Del área bajo la curva al teorema fundamental del cálculo.</p></section><nav id="tabs"></nav><div id="body"></div><footer>Matemáticas II · Integral definida · 2.º de Bachillerato</footer></main>
@@ -50,9 +60,140 @@ function range(id,name,min,max,step,v){return '<div class="range"><div class="ro
 function move(id,d){let el=$(id);d>0?el.stepUp():el.stepDown();slide(el)}
 function slide(el){let v=+el.value;if(el.id==='n')n=v;else if(el.id==='x')x=v;else h=v;update()}
 paths.push('M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20ZM16 8l-2.5 5.5L8 16l2.5-5.5Z')
+paths.push('M5 4h14v17H5zM9 2h6v4H9zM8 11l2 2 5-5M9 17h6')
+const topicsP=['Todos','TFC','Valor medio','Áreas']
+const topicsLong=['','Teorema fundamental del cálculo','Teorema del valor medio integral','Descomposición de áreas']
+const integralP=(a,b)=>'<span class="intP"><i>∫</i><span>'+b+'</span><span>'+a+'</span></span>'
+const examP='https://www.apuntesmareaverde.org.es/grupos/mat/Selectividad/2022/2022%20SELECTIVIDAD%20MATEM%C3%81TICAS%20II.pdf#page='
+const fromP=(url,name)=>'<a target="_blank" rel="noopener noreferrer" href="'+url+'">'+name+'</a>'
+const pauData=[
+[1,'Recuperar la función','Madrid · Ej. 32','Selectividad de Madrid · Ejercicio 32 del material de clase. Convocatoria sin identificar.',
+'Una función continua y positiva cumple la siguiente igualdad para todo x real.',
+integralP(0,'x')+'f(t) dt = e<sup>x</sup> + arctan(x) + a',
+'Determina a y halla la expresión de f(x).',
+'¿Qué valor tiene una integral cuando sus dos extremos coinciden? Después, deriva la igualdad respecto de x.',
+['Si x = 0, el intervalo tiene longitud cero. Por tanto, 0 = 1 + 0 + a, de donde a = −1.',
+'Como f es continua, la derivada de la integral respecto de su extremo superior es f(x). Al derivar la derecha, la constante desaparece.',
+'La función obtenida es positiva, pues ambos sumandos son positivos.'],
+'a = −1 &nbsp;·&nbsp; f(x) = e<sup>x</sup> + 1/(1 + x²)'],
+[1,'Un extremo que se mueve','Selectividad · Ej. 29','Propuesto en Selectividad según el material de clase · Ejercicio 29. Sin fecha ni comunidad indicadas.',
+'Considera la función definida para todo x real por',
+'f(x) = −2x + '+integralP(0,'2x')+'e<sup>t² − 10t + 24</sup> dt',
+'¿Para qué valores de x se anula la derivada de f?',
+'El extremo superior es 2x. Aplica la regla de la cadena y recuerda cuándo una exponencial vale 1.',
+['Si G(u) es la integral desde 0 hasta u, entonces f(x) = −2x + G(2x). Por la regla de la cadena, f′(x) = −2 + 2G′(2x).',
+'El TFC da f′(x) = −2 + 2e<sup>4x² − 20x + 24</sup>. Para que se anule, el exponente debe ser cero.',
+'Factorizamos 4x² − 20x + 24 = 4(x − 2)(x − 3).'],
+'x = 2 &nbsp; o &nbsp; x = 3'],
+[1,'Del signo al esbozo','Madrid · Ej. 31','Selectividad de Madrid · Ejercicio 31 del material de clase. Convocatoria sin identificar.',
+'Sea F la función definida en toda la recta real por',
+'F(x) = '+integralP(0,'x²')+'e<sup>−t²</sup> dt',
+'a) Calcula F′ y estudia la monotonía y los extremos de F.<br>b) Calcula F″, determina la curvatura y esboza la gráfica.',
+'F es par. Para derivar, sustituye t por x² en el integrando y multiplica por la derivada de x².',
+['F′(x) = 2x e<sup>−x⁴</sup>. La exponencial siempre es positiva, así que F decrece en (−∞, 0) y crece en (0, ∞). Tiene mínimo absoluto en (0, 0) y no alcanza máximo.',
+'Por la regla del producto, F″(x) = 2e<sup>−x⁴</sup>(1 − 4x⁴). Se anula en x = ±1/√2.',
+'Es convexa (∪) entre esos valores y cóncava (∩) en los dos intervalos exteriores. Como cambia el signo de F″, hay dos puntos de inflexión con la misma ordenada F(1/√2).',
+'Las dos ramas se aplanan. La integral converge porque para t ≥ 1 se cumple e<sup>−t²</sup> ≤ e<sup>−t</sup>. No hace falta calcular el límite para dibujar el esbozo.'],
+'Mínimo en (0, 0) · Inflexiones en x = ±1/√2',1],
+[1,'Cálculo de coeficientes','Material de clase · Ej. 28','Ejercicio 28 del material de clase.',
+'Aplica el teorema fundamental del cálculo para hallar los valores de a, b, c y d que satisfacen la siguiente igualdad para todo x real.',
+integralP(0,'x')+'(t³ − t + 1)e<sup>t</sup> dt = (ax³ + bx² + cx + d)e<sup>x</sup> + 4',
+'Comprueba el resultado en x = 0.',
+'Deriva ambos miembros. En el segundo, aplica la regla del producto y recuerda que la derivada de 4 es cero. Después compara los coeficientes de cada potencia de x.',
+['Por el teorema fundamental del cálculo, la derivada del primer miembro es (x³ − x + 1)e<sup>x</sup>.',
+'Sea P(x) = ax³ + bx² + cx + d. La derivada de P(x)e<sup>x</sup> + 4 es [P′(x) + P(x)]e<sup>x</sup>. Al dividir ambos miembros por e<sup>x</sup>, obtenemos la identidad',
+'x³ − x + 1 = ax³ + (3a + b)x² + (2b + c)x + c + d.',
+'Igualamos los coeficientes y resolvemos en orden.<br>a = 1<br>3a + b = 0 ⇒ b = −3<br>2b + c = −1 ⇒ c = 5<br>c + d = 1 ⇒ d = −4',
+'En x = 0, la integral vale 0 y el segundo miembro vale −4 · e⁰ + 4 = 0. Como ambos miembros tienen la misma derivada y coinciden en el origen, son iguales para todo x real.'],
+'a = 1, &nbsp; b = −3, &nbsp; c = 5, &nbsp; d = −4'],
+[2,'El rectángulo equivalente','Castilla-La Mancha · 2022',fromP(examP+183,'Castilla-La Mancha · Junio de 2022 · 5.b')+' · Adaptación del examen recopilado por Marea Verde.',
+'Enuncia el teorema del valor medio para integrales y aplícalo a la función',
+'f(x) = 3/x² &nbsp; en &nbsp; [1, 3]',
+'Calcula el valor medio y la abscisa c en la que se alcanza. Interpreta geométricamente el resultado.',
+'¿Qué altura debe tener un rectángulo de base 2 para que su área coincida con la integral?',
+['Si f es continua en [a, b] y a &lt; b, existe c en (a, b) tal que la integral de f entre a y b es (b − a) f(c). Aquí f es continua porque el intervalo no contiene el cero.',
+'Una primitiva es −3/x. La integral entre 1 y 3 vale −1 − (−3) = 2. Al dividir por la longitud 3 − 1 = 2, obtenemos la altura media 1.',
+'Resolvemos 3/c² = 1. Solo √3 pertenece al intervalo. El rectángulo de base 2 y altura 1 tiene la misma área que la región bajo la curva.'],
+'Valor medio = 1 &nbsp;·&nbsp; c = √3',2],
+[2,'Acotar sin integrar','Andalucía · Modelo de 1996',fromP('https://blogsaverroes.juntadeandalucia.es/rafaelnunezmat/files/2024/08/1996-PAU-analisis-andalucia-mat-II.pdf#page=10','Andalucía · Modelos de 1996 · Ejercicio 19')+' · Adaptación de los apartados a y b al intervalo de interés.',
+'Considera f(x) = 3/(x² − 4) en [3, 4]. Estudia su monotonía en ese intervalo.',
+'1/4 ≤ '+integralP(3,4)+'f(x) dx ≤ 3/5',
+'Justifica estas cotas sin calcular una primitiva. ¿Qué relación tienen con los rectángulos de la actividad 1?',
+'Compara f(3) y f(4). ¿Cuánto mide la base de cada uno de los dos rectángulos que acotan la región?',
+['En [3, 4], f es continua y f′(x) = −6x/(x² − 4)² es negativa. Por ello, su mínimo es f(4) = 1/4 y su máximo es f(3) = 3/5.',
+'El teorema del valor medio asegura que la integral vale (4 − 3) f(c) para algún c interior. Como la longitud es 1, la integral queda entre las dos alturas extremas.',
+'Es la misma acotación que proporcionan la suma inferior y la superior con un único subintervalo.'],
+'La integral está entre 1/4 y 3/5.'],
+[3,'Una recta y una parábola','Andalucía · 2022',fromP(examP+13,'Andalucía · Ordinaria de 2022 · 3.A')+' · Adaptación del examen recopilado por Marea Verde.',
+'Una función tiene dos ramas que se unen en x = 0.',
+'f(x) = 2x + 4 &nbsp; si x &lt; 0<br>f(x) = (x − 2)² &nbsp; si x ≥ 0',
+'a) Localiza los cortes con el eje horizontal y esboza la gráfica.<br>b) Calcula el área encerrada entre la gráfica y ese eje.',
+'Divide la región donde cambia la expresión de f. ¿Qué parte podrías calcular únicamente con geometría?',
+['La recta corta al eje en (−2, 0). La parábola lo toca en su vértice (2, 0). Ambas ramas se encuentran en (0, 4). La región está sobre el eje.',
+'Entre −2 y 0 hay un triángulo de base 2 y altura 4. Su área es 2 · 4 / 2 = 4.',
+'Entre 0 y 2 integramos (x − 2)². Evaluando la primitiva (x − 2)³/3 en los extremos obtenemos 0 − (−8/3) = 8/3. Sumamos ambas regiones.'],
+'Área total = 4 + 8/3 = 20/3 u²',3],
+[3,'Del trapecio al área total','Práctica propia · Actividad 2','Ejercicio original de preparación para la PAU, basado en la recta de la actividad 2.',
+'Prolongamos la recta de la actividad 2 hacia la izquierda.',
+'f(x) = x/2 + 2 &nbsp; en &nbsp; [−6, 4]',
+'Calcula la integral definida y el área geométrica total entre la recta y el eje horizontal. Descompón la región en dos triángulos y un trapecio.',
+'Separa los tramos en x = −4 y en x = 0. ¿Qué signo aporta el primer triángulo a la integral?',
+['La recta pasa por (−6, −1), (−4, 0), (0, 2) y (4, 4). En [−6, −4] queda bajo el eje y forma un triángulo de área 2 · 1 / 2 = 1.',
+'En [−4, 0] el triángulo tiene área 4 · 2 / 2 = 4. En [0, 4] el trapecio tiene área 4 · (2 + 4) / 2 = 12.',
+'La integral suma con signo y vale −1 + 4 + 12 = 15. Para el área geométrica sumamos las tres magnitudes, 1 + 4 + 12 = 17.'],
+'Integral = 15 &nbsp;·&nbsp; Área total = 17 u²',4]
+]
+
+function pauFig(k){
+if(!k)return ''
+const [a,b,base,sx,sy,xt,yt,caption]=[
+null,[-2.2,2.2,170,82,145,[-2,-1,0,1,2],[0.5,1],'Los puntos marcan los cambios de curvatura.'],
+[1,3,174,157,49,[1,2,3],[1,2,3],'La altura media es 1. La curva la alcanza en c = √3.'],
+[-2.5,2.5,172,54,34,[-2,-1,0,1,2],[2,4],'El triángulo y la región parabólica se unen en x = 0.'],
+[-6,4,144,31,29,[-6,-4,0,4],[-1,2,4],'La parte naranja aporta un valor negativo a la integral.']][k]
+const X=t=>32+sx*(t-a),Y=v=>base-sy*v
+const path=(d,c,w=1,fill='none',more='')=>'<path d="'+d+'" stroke="'+c+'" stroke-width="'+w+'" fill="'+fill+'" '+more+'/>'
+const label=(x,y,v)=>'<text x="'+x+'" y="'+y+'" text-anchor="middle" fill="#284a78" font-size="13">'+v+'</text>'
+function F(t){
+if(k===1){const u=t*t/240;let sum=0;for(let i=0;i<240;i++)sum+=Math.exp(-(((i+.5)*u)**2));return sum*u}
+return k===2?3/(t*t):k===3?(t<0?2*t+4:(t-2)**2):t/2+2}
+const curve=(l,r)=>Array.from({length:181},(_,i)=>{let t=l+i*(r-l)/180;return X(t)+' '+Y(F(t))}).join(' L')
+const shade=(l,r,c)=>path('M'+X(l)+' '+base+' L'+curve(l,r)+' L'+X(r)+' '+base+'Z',c,1,c)
+let g=''
+if(k===2)g+=shade(1,3,'#bcdcff')+path('M32 174V125H346V174','#00869b',2,'#00b8b51c')+path('M'+X(Math.sqrt(3))+' 125V174','#00869b',2,'none','stroke-dasharray="4 3"')
+if(k===3)g+=shade(-2,0,'#a5e8ec')+shade(0,2,'#bcdcff')
+if(k===4)g+=shade(-6,-4,'#ffcb94')+shade(-4,0,'#a5e8ec')+shade(0,4,'#bcdcff')
+let axis=X(Math.max(a,0))
+g+=path('M15 '+base+'H394 M'+axis+' 10V185','#7088a4')
+for(let t of xt)g+=label(X(t),base+18,t)
+for(let t of yt)g+=label(axis-15,Y(t)+4,short(t))
+g+=path('M'+curve(a,b),'#104ab1',2.8)
+for(let t of (k===1?[-Math.SQRT1_2,Math.SQRT1_2]:k===2?[Math.sqrt(3)]:[]))g+='<circle cx="'+X(t)+'" cy="'+Y(F(t))+'" r="4" fill="#00798b"/>'
+return '<figure><svg viewBox="0 0 410 203" role="img" aria-label="'+caption+'">'+g+label(398,base-6,'x')+'</svg><figcaption>'+caption+'</figcaption></figure>'}
+let topicP=0,currentP=0
+function pau(){
+$('body').innerHTML='<section class="pau"><div class="toolbar"><h2>Problemas PAU</h2><div class="filters" role="group" aria-label="Filtrar por tema">'+topicsP.map((t,i)=>'<button aria-pressed="'+(topicP===i)+'" onclick="filterP('+i+')">'+t+'</button>').join('')+'</div></div><div class="bank"><div class="indexP"></div><select aria-label="Elegir problema" id="selectP" onchange="pickP(+this.value)"></select><article class="card" id="taskP"></article></div></section>'
+listP()}
+function filterP(i){
+topicP=i;currentP=pauData.findIndex(d=>!i||d[0]===i)
+document.querySelectorAll('.filters button').forEach((el,j)=>el.setAttribute('aria-pressed',j===i));listP()}
+function listP(){
+let menu='',opts=''
+pauData.forEach(([topic,name,src],i)=>{if(topicP&&topic!==topicP)return
+menu+='<button onclick="pickP('+i+')" data-p="'+i+'">'+name+'<small>'+src+'</small></button>'
+opts+='<option value="'+i+'">'+name+'</option>'})
+document.querySelector('.indexP').innerHTML=menu;$('selectP').innerHTML=opts;pickP(currentP)}
+function pickP(i){
+currentP=i
+document.querySelectorAll('[data-p]').forEach(el=>el.setAttribute('aria-pressed',+el.dataset.p===i))
+$('selectP').value=i
+const [topic,name,src,source,lead,eq,task,hint,steps,answer,fig]=pauData[i]
+$('taskP').innerHTML='<div class="tag">'+topicsLong[topic]+'</div><h2>'+name+'</h2><p>'+lead+'</p><div class="formula">'+eq+'</div><p>'+task+'</p><div class="source">'+source+'</div>'+details('Ver pista','<p>'+hint+'</p>')+details('Solución paso a paso',steps.map(t=>'<p>'+t+'</p>').join('')+pauFig(fig)+'<div class="answerP">'+answer+'</div>')}
+
 function render(){
-$('tabs').innerHTML=['Rectángulos','Función área','Síntesis','Más allá del área'].map((a,i)=>'<button aria-pressed="'+(tab===i)+'" onclick="tab='+i+';reveal=false;render()">'+icon(i===3?7:i)+a+'</button>').join('')
-if(tab===3){$('body').innerHTML=$('beyond').innerHTML;return}
+$('tabs').innerHTML=['Rectángulos','Función área','Síntesis','Problemas PAU','Más allá del área'].map((a,i)=>'<button aria-pressed="'+(tab===i)+'" onclick="tab='+i+';reveal=false;render()">'+icon(i===3?8:i===4?7:i)+a+'</button>').join('')
+if(tab===3){pau();return}
+if(tab===4){$('body').innerHTML=$('beyond').innerHTML;return}
 if(tab===2)return synthesis()
 let options=tab?['Función afín · ½t + 2','Raíz cuadrada · √t']:['Parábola · x² en [0, 1]','Exponencial decreciente · [0, 24]']
 $('body').innerHTML=`<div class="layout"><section class="card plot"><div class="row between"><h2>${tab?'Área acumulada':'Sumas de Riemann'}</h2><span class="math pill" id="formula"></span></div><div id="chart"></div><div class="legend"><span><i class="key line"></i>Función</span><span><i class="key lo"></i>${tab?'Área A(x)':'Suma inferior'}</span>${!tab||r?'<span><i class="key hi"></i>'+(tab?'Franja entre x y x + h':'Diferencia Vₙ − Uₙ')+'</span>':''}</div></section><aside class="card"><h2>${tab?'Explora el área':'Explora las sumas'}</h2><label for="fn">Función</label><select id="fn">${options.map((a,i)=>'<option '+(i===(tab?r:e)?'selected':'')+'>'+a+'</option>').join('')}</select>${tab?range('x','Extremo móvil',r?1:0,r?3:4,.05,x)+(r?range('h','Incremento',-1,1,.01,h):''):range('n','Número de rectángulos',1,100,1,n)}<div class="nums" id="nums"></div><button class="primary" id="show"></button><div class="answer" id="result" hidden></div></aside></div><section class="card discussion">${icon(6)}<div id="talk"></div></section>`
