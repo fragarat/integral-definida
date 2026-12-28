@@ -23,6 +23,8 @@
 .pau .formula{background:#edf5ff;border-radius:12px;padding:18px 8px;text-align:center;color:#0b428d;font:clamp(19px,2vw,24px)/1.8 Georgia,serif;overflow-wrap:anywhere;margin:16px 0}.pau .formula sup{font-size:.68em}.intP{display:inline-grid;grid-template-columns:auto auto;grid-template-rows:1fr 1fr;vertical-align:middle;line-height:1;align-items:center;margin-right:.2em}.intP i{font:normal 2em/1 Georgia,serif;grid-row:span 2}.intP span{font-size:.66em;text-align:left}.pau .answerP{background:#e5f7fb;padding:12px 16px;border-radius:9px;color:#065674;font-weight:600}.pau figure{margin:12px auto;max-width:440px}.pau figure svg{display:block;width:100%}.pau figcaption{font-size:14px;color:#425b79;text-align:center}.pau select{display:none}.pau .tag{letter-spacing:.9px}
 @media(max-width:980px){nav{gap:4px;justify-content:space-between}nav button{font-size:14px;gap:6px}}
 @media(max-width:820px){nav{display:flex;flex-wrap:wrap;justify-content:flex-start;gap:3px 11px}nav button{padding:9px 3px}nav button svg{display:none}.bank{display:block}.indexP{display:none}.pau select{display:block;margin:10px 0 14px}.filters button{font-size:13px;padding:7px 10px}.pau .toolbar{margin-bottom:8px}.pau .formula{font-size:18px}}
+.limBtns{display:flex;gap:8px;flex-wrap:wrap;margin:15px 0}.limBtns button[aria-pressed=true]{background:#125adc;color:white}.limBox{background:#f3f8ff;border:1px solid #d5e5fb;border-radius:14px;padding:20px;margin-bottom:12px}.limBox p{color:#243d61}.limGrid{display:grid;grid-template-columns:1.55fr 1fr;gap:20px;align-items:center;margin:15px 0}.limGrid svg{display:block;width:100%;background:white;border-radius:12px}.limGrid label{justify-content:space-between;margin:10px 0 5px}.limGrid output{color:#125adc;font-size:17px}.limGrid input{margin:8px 0 16px}.limGrid select:hover{background-color:white}#limText{font-variant-numeric:tabular-nums;color:#123d78;line-height:1.7}.limits .intP{font-style:normal}.limBox details{border-top:1px solid #ccdef6}.limBox .eq{font-size:20px}.limBox h3{margin-top:0}
+@media(max-width:740px){.limGrid{grid-template-columns:1fr;gap:4px}.limBox{padding:12px}.limBtns button{font-size:14px;padding:9px}.limits .eq{font-size:18px}}
 </style>
 <header><div class="wrap row between"><div class="row"><i class="logo">∫</i><b class="brand">Aula de cálculo</b><span class="course">Matemáticas II · 2.º de Bachillerato</span></div><div class="row"><button id="reset" aria-label="Reiniciar" title="Reiniciar"></button><button id="full" aria-label="Pantalla completa" title="Pantalla completa"></button></div></div></header>
 <main class="wrap"><section class="hero"><svg class="wave" viewBox="0 0 500 170" preserveAspectRatio="none" id="wave"></svg><div class="tag">Actividades 1 y 2 · Puesta en común</div><h1>La integral definida</h1><p>Del área bajo la curva al teorema fundamental del cálculo.</p></section><nav id="tabs"></nav><div id="body"></div><footer>Matemáticas II · Integral definida · 2.º de Bachillerato</footer></main>
@@ -219,12 +221,98 @@ if(!tab)return e?'<p>Probad con 4, 12 y 24 rectángulos. ¿Por qué ahora el ext
 '<p>¿Qué le ocurre a la diferencia entre las dos sumas al aumentar n? ¿Cómo justificaríais el valor del área sin conocer una primitiva?</p>'+details('Ver el razonamiento','<p>Como x² crece en [0, 1], los extremos izquierdos dan la suma inferior y los derechos, la superior. Cada rectángulo tiene base 1/n y altura (k/n)². Sumando los cuadrados obtenemos</p><div class="eq">Uₙ = (n − 1)(2n − 1) / (6n²)<br>Vₙ = (n + 1)(2n + 1) / (6n²)</div><p>La diferencia es 1/n. Al dividir numerador y denominador por n², ambos cocientes tienden a 2/6. Como Uₙ ≤ A ≤ Vₙ, el teorema del sándwich da A = ⅓.</p>')
 return r?'<p>Fijad x y acercad h a cero por ambos lados. ¿Entre qué alturas queda el cociente ΔA/h? ¿Qué sucede cuando h es negativo?</p>'+details('Justificar el límite','<p>Si h &gt; 0, la franja tiene anchura h y alturas comprendidas entre √x y √(x + h). Por tanto, √x ≤ ΔA/h ≤ √(x + h), donde ΔA = A(x + h) − A(x).</p><p>Si h &lt; 0, se pierde área. Tanto ΔA como h son negativos y √(x + h) ≤ ΔA/h ≤ √x. Por continuidad, las dos cotas tienden a √x. Así, A′(x) = √x para x &gt; 0.</p>'):
 '<p>¿Qué medidas del trapecio cambian al mover x? Escribid su área en función de x y comparad su derivada con la altura del extremo móvil.</p>'+details('Relacionar geometría y derivación','<p>Los lados paralelos miden 2 y x/2 + 2. La distancia entre ellos es x. El área es la media de esas dos alturas multiplicada por x.</p><div class="eq">A(x) = ∫₀ˣ (t/2 + 2) dt = x²/4 + 2x</div><p>Al derivar recuperamos A′(x) = x/2 + 2 = f(x). La altura indica el ritmo al que crece el área.</p>')}
+function limitsPanel(){
+return `<details class="limits"><summary>Primitiva y función integral, ¿siempre coinciden?</summary>
+<p>Si <i>f</i> es continua en un intervalo y G′ = f, la regla de Barrow nos dice que</p>
+<div class="eq">Aₐ(x) = ${integralP('a','x')} f(t) dt = G(x) − G(a).</div>
+<p>La función integral Aₐ es la primitiva que vale cero en a. Por tanto, G coincide con Aₐ si y solo si G(a) = 0. Aquí hablamos de <strong>área con signo</strong> y de integrales de Riemann propias. ¿Qué ocurre si cambiamos la constante, la continuidad o la acotación?</p>
+<div class="limBtns" role="group" aria-label="Explorar ejemplos">${['La constante','Un salto','Sin cota'].map((l,i)=>'<button aria-pressed="'+(i===0)+'" onclick="limSelect('+i+')">'+l+'</button>').join('')}</div>
+<div class="limBox" id="limBox">${limContent(0)}</div></details>`}
+function limSelect(k){
+document.querySelectorAll('.limBtns button').forEach((el,i)=>el.setAttribute('aria-pressed',i===k))
+$('limBox').innerHTML=limContent(k)
+}
+function limContent(k){
+const cases=[
+['¿Qué primitivas de 2x son funciones integrales?',
+'G(x) = x² + C &nbsp; · &nbsp; Aₐ(x) = x² − a²',
+'Empieza con C = 1. Mueve el origen de integración a. ¿Puedes superponer las dos parábolas? Prueba después con C = 0 y C = −1.',
+'Origen de integración a',-1.5,1.5,.1,0,
+'Como G′(x) = 2x, cualquier constante C da una primitiva. Para que G sea la función integral con origen a, debe cumplirse C = −a².',
+'Con C = 1 haría falta a² = −1, imposible en los reales. En cambio, C = 0 funciona con a = 0 y C = −1 funciona con a = 1 o a = −1. En general, existe un origen real exactamente cuando C ≤ 0.'],
+['¿Puede la función integral tener una esquina?',
+'f(t) = −1 si t &lt; 0, &nbsp; f(0) = 0, &nbsp; f(t) = 1 si t &gt; 0',
+'La función signo es integrable en todo intervalo cerrado y acotado. Sea A₀(x) la integral de f desde 0 hasta x. Compara los cocientes incrementales de A₀ en el origen para −h y h. ¿Se acercan al mismo valor al reducir h?',
+'Distancia h al origen',.01,1,.01,.8,
+'Para x positivo, A₀(x) = x. Para x negativo, al invertir los límites obtenemos A₀(x) = −∫ₓ⁰ (−1) dt = −x. Por tanto, A₀(x) = |x|.',
+'Las pendientes laterales son −1 y 1. A₀ no es derivable en 0. Tampoco existe otra primitiva de f en toda la recta. Tendría que ser una recta de pendiente −1 a la izquierda y otra de pendiente 1 a la derecha. La continuidad obligaría a unirlas formando la misma esquina.'],
+['¿Puede existir una primitiva sin integral de Riemann?',
+'G(x) = x² sen(1/x²) si x ≠ 0, &nbsp; G(0) = 0',
+'Sea f = G′. Fuera del origen se tiene f(x) = 2x sen(1/x²) − (2/x) cos(1/x²). Explora los puntos xₙ = 1/√(2πn). ¿Qué ocurre con f(xₙ) cuando xₙ se acerca a cero?',
+'Índice n',1,100,1,6,
+'En el origen, G(h)/h = h sen(1/h²) tiende a 0 porque su valor absoluto es como máximo |h|. Por tanto, G′(0) = 0 y G es una primitiva de f en toda la recta.',
+'Como 1/xₙ² = 2πn, el seno vale 0 y el coseno vale 1. Así, f(xₙ) = −2√(2πn) tiende a −∞. Por la izquierda, f(−xₙ) tiende a +∞. La derivada es no acotada en cualquier intervalo no trivial que contenga 0. Por eso no admite integral de Riemann propia en esos intervalos. Lejos de 0 sí se puede integrar.']
+]
+let [heading,eq,question,label,lo,hi,step,value,reason,last]=cases[k]
+return `<h3>${heading}</h3><div class="eq">${eq}</div><p>${question}</p>
+<div class="limGrid"><div id="limPlot">${limFig(k,value,1)}</div><div>
+${k===0?'<label for="limC">Constante C</label><select id="limC" onchange="limUpdate(0)"><option value="1">C = 1</option><option value="0">C = 0</option><option value="-1">C = −1</option></select>':''}
+<label for="limV">${label}<output id="limNum" for="limV">${short(value)}</output></label>
+<input id="limV" type="range" min="${lo}" max="${hi}" step="${step}" value="${value}" oninput="limUpdate(${k})">
+<div id="limText" aria-live="polite">${limResult(k,value,1)}</div></div></div>
+${details('Ver la justificación','<p>'+reason+'</p><p>'+last+'</p>')}`
+}
+function limUpdate(k){
+let v=+$('limV').value,c=k===0?+$('limC').value:1
+$('limNum').textContent=short(v)
+$('limPlot').innerHTML=limFig(k,v,c)
+$('limText').innerHTML=limResult(k,v,c)
+}
+function limResult(k,v,c){
+if(k===0)return 'G(a) = '+short(v*v+c)+'<br>Aₐ(a) = 0<br><strong>'+(v*v+c===0?'Las curvas coinciden.':'Las curvas están separadas.')+'</strong>'
+if(k===1)return 'A₀(−h) = A₀(h) = '+short(v)+'<br>Pendiente izquierda = −1<br>Pendiente derecha = 1'
+let u=1/Math.sqrt(2*Math.PI*v)
+return 'xₙ ≈ '+fmt(u)+'<br>f(xₙ) ≈ '+fmt(-2/u)+'<br>f(−xₙ) ≈ '+fmt(2/u)
+}
+function limFig(k,v,c){
+let blue='#1757cf',teal='#007981',grid='#b4c6df',s=''
+const line=(x,y,r,t,color=grid,w=1)=>s+='<path d="M'+x+' '+y+' L'+r+' '+t+'" stroke="'+color+'" stroke-width="'+w+'"/>'
+const note=(x,y,t,color='#385471')=>s+='<text x="'+x+'" y="'+y+'" text-anchor="middle" fill="'+color+'" font-size="14">'+t+'</text>'
+const dot=(x,y,color)=>s+='<circle cx="'+x+'" cy="'+y+'" r="4" fill="'+color+'"/>'
+if(k===2){
+line(44,14,44,192);line(44,103,377,103)
+for(let j of [-50,-25,0,25,50])note(23,108-j*1.6,j)
+for(let j=1;j<=100;j++){
+let x=44+j*3.25,d=3.2*Math.sqrt(2*Math.PI*j)
+for(let sign of [-1,1])s+='<circle cx="'+x+'" cy="'+(103+sign*d)+'" r="1.5" fill="'+(sign===1?blue:teal)+'" opacity="'+(j<=v?1:.18)+'"/>'
+if(j===v){line(x,103-d,x,103+d);dot(x,103-d,teal);dot(x,103+d,blue)}
+}
+for(let j of [1,25,50,75,100])note(44+j*3.25,209,j)
+note(384,209,'n');note(195,22,'f(−xₙ)',teal);note(195,189,'f(xₙ)',blue)
+}else{
+let X=x=>198+x*(k?130:85),Y=y=>(k?179:139)-y*(k?113:25)
+line(12,Y(0),382,Y(0));line(198,8,198,202)
+for(let j of (k?[-1,0,1]:[-2,-1,0,1,2]))note(X(j),Y(0)+18,j)
+note(387,Y(0)-7,'x')
+if(!k){
+for(let j of [-2,2,4])note(184,Y(j)+4,j)
+for(let [isG,offset] of [[true,c],[false,-v*v]]){
+s+='<path class="'+(isG?'quadratic':'accum')+'" d="M28 '+Y(4+offset)+' Q198 '+Y(offset-4)+' 368 '+Y(4+offset)+'" fill="none" stroke="'+(isG?blue:teal)+'" stroke-width="3" '+(isG?'':'stroke-dasharray="7 4"')+'/>'}
+line(X(v),Y(0),X(v),Y(v*v+c),blue,2);dot(X(v),Y(v*v+c),blue);dot(X(v),Y(0),teal)
+note(138,22,'G(x)',blue);note(257,22,'Aₐ(x)',teal)
+}else{
+for(let j of [-1,1]){let color=j<0?blue:teal;line(198,179,X(j*1.3),Y(1.3),color,3);dot(X(j*v),Y(v),color);line(X(j*v),Y(v),X(j*v),179,color);note(X(j*.85),29,j<0?'Pendiente −1':'Pendiente 1',color)}
+dot(198,179,'#122c52');note(198,58,'A₀(x) = |x|')
+}}
+return '<svg viewBox="0 0 400 220" role="img" aria-label="'+['Primitiva G en azul y función integral en verde discontinuo','Pendientes de la función valor absoluto a ambos lados de cero','Valores de la derivada en dos sucesiones, según el índice n'][k]+'">'+s+'</svg>'
+}
+
 function synthesis(){
 $('body').innerHTML=`<section class="stack"><div class="card"><div class="tag">Geometría</div><h2>¿Qué áreas reconocemos en [0, 4]?</h2><p>Identificad las figuras y comparad sus áreas antes de abrir los cálculos.</p><div class="geo">${['x','x/2 + 1','√(4 − (x − 2)²)'].map((a,i)=>'<article><div class="math">f(x) = '+a+'</div>'+graph([t=>t,t=>t/2+1,t=>Math.sqrt(4-(t-2)**2)][i],4,4,2,a)+details('Ver área','<p>'+['Triángulo de base 4 y altura 4. Su área es 4 · 4 / 2 = 8 u².','Trapecio de lados paralelos 1 y 3. Su área es 4 · (1 + 3) / 2 = 8 u².','Semicírculo de radio 2. Su área es π · 2² / 2 = 2π u².'][i]+'</p>')+'</article>').join('')}</div></div>
 <div class="card"><div class="tag">Conclusiones de la clase</div><h2>Del área a la primitiva</h2><p>¿Cómo se relacionan los rectángulos de Python con la región que movíamos en GeoGebra?</p>
 ${details('Integral definida y sumas de Riemann','<p>Para f continua y no negativa en [a, b], la integral definida es el área bajo su gráfica. Al dividir el intervalo en n partes de ancho Δx = (b − a)/n y elegir un punto ξₖ en cada parte, obtenemos</p><div class="eq">∫ₐᵇ f(t) dt = lim<sub>n → ∞</sub> ∑<sub>k=1</sub><sup>n</sup> f(ξₖ) Δx.</div><p>Las sumas inferior y superior usan el mínimo y el máximo de cada tramo. Ambas convergen a esa integral. Si la función toma valores negativos, la integral cuenta con signo las regiones bajo el eje.</p>')}
 ${details('Función área y teorema fundamental del cálculo','<p>Con los dos extremos fijos obtenemos un número. Cuando el extremo superior varía, obtenemos una función.</p><div class="eq">A(x) = ∫ₐˣ f(t) dt</div><p>Si f es continua, para a &lt; x &lt; b se cumple A′(x) = f(x). El cociente [A(x + h) − A(x)] / h es la altura media en el pequeño intervalo. Por continuidad tiende a f(x). Así, A es una primitiva de f y A(a) = 0.</p>')}
-${details('Regla de Barrow','<p>Si F′ = f, entonces A y F tienen la misma derivada y difieren en una constante. Como A(a) = 0, resulta A(x) = F(x) − F(a). Al tomar x = b obtenemos</p><div class="eq">∫ₐᵇ f(t) dt = F(b) − F(a).</div><p>Para la parábola, F(t) = t³/3. Por tanto, ∫₀¹ t² dt = 1/3 − 0 = 1/3. Recuperamos el resultado de las sumas de rectángulos.</p>')}</div>
+${details('Regla de Barrow','<p>Si F′ = f, entonces A y F tienen la misma derivada y difieren en una constante. Como A(a) = 0, resulta A(x) = F(x) − F(a). Al tomar x = b obtenemos</p><div class="eq">∫ₐᵇ f(t) dt = F(b) − F(a).</div><p>Para la parábola, F(t) = t³/3. Por tanto, ∫₀¹ t² dt = 1/3 − 0 = 1/3. Recuperamos el resultado de las sumas de rectángulos.</p>')}${limitsPanel()}</div>
 <div class="card"><div class="tag">Pregunta de cierre</div><h2>Si A(x) = ∫₀ˣ √t dt, ¿cuánto vale A′(4)?</h2><p>Elegid una respuesta y justificad qué representa cada valor.</p><div class="choices">${['16/3','2','1/4'].map((a,i)=>'<button onclick="check('+i+')">'+a+'</button>').join('')}</div><div aria-live="polite" id="feedback"></div></div></section>`}
 function check(i){document.querySelectorAll('.choices button').forEach((el,j)=>el.setAttribute('aria-pressed',j===i));$('feedback').textContent=['16/3 es el área acumulada A(4). ¿Qué magnitud indica la rapidez con que cambia esa área?','Correcto. A′(4) = f(4) = √4 = 2. Es la altura de la curva en 4 y la tasa de cambio del área.','1/4 es f′(4), la pendiente de la curva raíz. Buscamos la derivada de su función área.'][i]}
 $('reset').onclick=()=>{tab=e=r=0;n=8;x=2;h=.5;reveal=false;render()}
